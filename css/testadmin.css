@@ -1,0 +1,219 @@
+@import url('components.css');
+
+/* Light Theme (Default) */
+:root {
+   --white: #fff;
+   --black: #222;
+   --light-bg: #f5f5f5;
+   --light-color: #777;
+   --box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+   --border: .1rem solid #ccc;
+   --red: #e74c3c;
+   --green: #2ecc71;
+}
+
+/* Dark Theme Variables */
+body.dark-theme {
+   --white: #2c3e50;
+   --black: #ecf0f1;
+   --light-bg: #34495e;
+   --light-color: #bdc3c7;
+   --box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .3);
+   --border: .1rem solid #7f8c8d;
+   --red: #e74c3c;
+   --green: #2ecc71;
+}
+
+body {
+   background-color: var(--light-bg);
+   color: var(--black);
+   font-family: sans-serif;
+}
+
+.dashboard .box-container {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(27rem, 1fr));
+   gap: 1.5rem;
+   align-items: flex-start;
+}
+
+.dashboard .box-container .box {
+   padding: 1.5rem;
+   text-align: center;
+   border: var(--border);
+   box-shadow: var(--box-shadow);
+   background-color: var(--white);
+   border-radius: .5rem;
+}
+
+.dashboard .box-container .box h3 {
+   font-size: 3.5rem;
+   color: var(--black);
+}
+
+.dashboard .box-container .box p {
+   font-size: 2rem;
+   background-color: var(--light-bg);
+   color: var(--black);
+   padding: 1.5rem;
+   margin: 1rem 0;
+   border: var(--border);
+   border-radius: .5rem;
+}
+
+.add-products form,
+.update-product form {
+   max-width: 70rem;
+   padding: 2rem;
+   margin: 0 auto;
+   text-align: center;
+   border: var(--border);
+   box-shadow: var(--box-shadow);
+   background-color: var(--white);
+   border-radius: .5rem;
+}
+
+.add-products form .flex {
+   display: flex;
+   justify-content: space-between;
+   flex-wrap: wrap;
+}
+
+.add-products form .flex .inputBox {
+   width: 49%;
+}
+
+.add-products form .box,
+.update-product form .box {
+   width: 100%;
+   margin: 1rem 0;
+   padding: 1.2rem 1.4rem;
+   font-size: 1.8rem;
+   color: var(--black);
+   border-radius: .5rem;
+   background-color: var(--light-bg);
+   border: var(--border);
+}
+
+.add-products form textarea {
+   height: 20rem;
+   resize: none;
+}
+
+.show-products,
+.placed-orders,
+.user-accounts,
+.messages {
+   padding-top: 0;
+}
+
+.show-products .box-container,
+.placed-orders .box-container,
+.user-accounts .box-container,
+.messages .box-container {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, 33rem);
+   gap: 1.5rem;
+   align-items: flex-start;
+   justify-content: center;
+}
+
+.show-products .box-container .box,
+.placed-orders .box-container .box,
+.user-accounts .box-container .box,
+.messages .box-container .box {
+   text-align: center;
+   border: var(--border);
+   box-shadow: var(--box-shadow);
+   background-color: var(--white);
+   border-radius: .5rem;
+   padding: 2rem;
+   position: relative;
+}
+
+.show-products .box img,
+.update-product form img,
+.user-accounts .box img {
+   width: 100%;
+   margin-bottom: 1rem;
+   object-fit: cover;
+   border-radius: .5rem;
+}
+
+.update-product form img {
+   height: 25rem;
+}
+
+.user-accounts .box img {
+   height: 15rem;
+   width: 15rem;
+   border-radius: 50%;
+}
+
+.show-products .price {
+   position: absolute;
+   top: 1rem;
+   left: 1rem;
+   padding: 1rem;
+   font-size: 2rem;
+   color: var(--white);
+   background-color: var(--red);
+   border-radius: .5rem;
+}
+
+.show-products .name {
+   font-size: 2rem;
+   color: var(--black);
+   margin: .5rem 0;
+}
+
+.show-products .cat {
+   font-size: 1.8rem;
+   color: var(--green);
+}
+
+.show-products .details,
+.placed-orders .box p,
+.messages .box p,
+.user-accounts .box p {
+   font-size: 1.5rem;
+   line-height: 1.5;
+   color: var(--light-color);
+}
+
+.placed-orders .box .drop-down {
+   width: 100%;
+   padding: 1.2rem 1.4rem;
+   font-size: 1.8rem;
+   border: var(--border);
+   border-radius: .5rem;
+   background-color: var(--light-bg);
+   margin-bottom: .5rem;
+}
+
+.placed-orders .box p span,
+.user-accounts .box p span,
+.messages .box p span {
+   color: var(--green);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+   .add-products form .flex .inputBox {
+      width: 100%;
+   }
+}
+
+@media (max-width: 450px) {
+   .show-products .box-container,
+   .placed-orders .box-container,
+   .user-accounts .box-container,
+   .messages .box-container {
+      grid-template-columns: 1fr;
+   }
+
+   .update-product form img {
+      height: auto;
+      width: 100%;
+   }
+}
